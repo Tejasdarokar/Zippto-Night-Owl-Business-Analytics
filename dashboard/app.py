@@ -174,7 +174,6 @@ def load_csv(path):
                 path,
                 sep=delimiter,
                 engine="python",
-                low_memory=False,
                 encoding=encoding,
                 quotechar='"',
                 on_bad_lines="warn",
@@ -190,7 +189,7 @@ def load_csv(path):
             # wide header field, retry explicitly with semicolon.
             if len(frame.columns) == 1 and ";" in str(frame.columns[0]):
                 frame = pd.read_csv(
-                    path, sep=";", engine="python", low_memory=False,
+                    path, sep=";", engine="python",
                     encoding=encoding, quotechar='"', on_bad_lines="warn"
                 )
                 frame.columns = [
