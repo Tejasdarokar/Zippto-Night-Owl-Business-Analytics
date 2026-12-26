@@ -1,0 +1,13 @@
+question,answer,query_reference
+1. Cleaned delivered orders (all 16 weeks),109772,Q01
+2. Net GMV by city since launch,"[{'_city': 'Bengaluru', 'net_gmv': 11371339.2}, {'_city': 'Mumbai', 'net_gmv': 10250822.64}, {'_city': 'Hyderabad', 'net_gmv': 5990119.02}, {'_city': 'Gurugram', 'net_gmv': 5919899.32}]",Q02
+3. Night order share since launch (%),16.797577048525593,Q03
+4. AOV night/day since launch,"{'night': 475.18709530414105, 'day': 574.7358222328893}",Q04
+5. On-time % night/day since launch,"{'night': 80.19615613235585, 'day': 66.46665866634666}",Q05
+6. Contribution margin/order night/day,"{'night': 46.147675222904695, 'day': 97.06239994399776}",Q06
+7. City most negative night CM/order,Gurugram,Q07
+8. Night repeat rate (%),44.59196891191709,Q08
+9. Refund rate night/day (%),"{'night': 0.0, 'day': 0.0}",Q09
+10. Duplicate order rows removed,409,Q10
+11. Raw rows with UTC timestamps,33064,Q11
+12. Experiment night orders / assigned user and lift,"{'free': 0.2580813347236705, 'control': 0.22241890728159985, 'lift_pct': 16.033901019448503, '95ci_abs_difference': [0.02297257567002145, 0.04835227921411986], 'p_value': 3.6451777091611344e-08}",Q12
