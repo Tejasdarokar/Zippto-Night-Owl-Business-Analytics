@@ -642,6 +642,28 @@ with tabs[7]:
     detail["Period"] = filtered["_period"]
     detail["Week"] = filtered["_week"]
     detail["Net GMV"] = filtered["_net_gmv"]
+
+    # Streamlit/PyArrow requires unique column names. The same source column
+    # can be selected for multiple roles (for example, city and store fields),
+    # so make display/export labels unique without changing the underlying data.
+    def make_unique_column_names(columns):
+        seen = {}
+        unique = []
+        for column in columns:
+            name = str(column)
+            count = seen.get(name, 0)
+            if count:
+                candidate = f"{name}_{count + 1}"
+                while candidate in seen:
+                    count += 1
+                    candidate = f"{name}_{count + 1}"
+                name = candidate
+            seen[str(column)] = count + 1
+            seen[name] = 1
+            unique.append(name)
+        return unique
+
+    detail.columns = make_unique_column_names(detail.columns)
     st.dataframe(detail.head(2000),use_container_width=True,hide_index=True)
     st.download_button("⬇ Download filtered orders CSV",detail.to_csv(index=False).encode("utf-8"),"zippto_filtered_orders.csv","text/csv")
 
